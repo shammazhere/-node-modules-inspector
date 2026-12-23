@@ -70,7 +70,7 @@ export function analyzePackageModuleType(pkgJson: PackageJson): PackageModuleTyp
     return 'dts'
 
   // Native binary packages (e.g. @oxc-parser/binding-linux-x64-gnu)
-  if (pkgJson.main?.endsWith('.node'))
+  if (typeof pkgJson.main === 'string' && pkgJson.main.endsWith('.node'))
     return 'bin'
 
   const hasExports = pkgJson.exports != null
